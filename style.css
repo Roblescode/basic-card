@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Esto evita que el padding "infle" el tamaño de las cajas */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    /* Ocupa el 100% de la altura de la ventana */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* El fondo degradado de la imagen */
+    background: linear-gradient(180deg,
+            #ff3867 0%,
+            #ffc873 45%,
+            #d37ec6 100%);
+}
+
+.card {
+    background-color: #ffffff;
+    width: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    /* Corta cualquier contenido que se salga de los bordes */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    /* Sombra para dar profundidad */
+    text-align: center;
+}
+
+.card-header {
+
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAM0SFkndfDTEotHiNDDQlUm4cWX3u1SSTLw&s);
+    height: 180px;
+    /* Altura fija para la parte superior */
+    position: relative;
+    /* Permite posicionar elementos hijos respecto a este */
+}
+
+.profile-img-container {
+    position: absolute;
+    /* Se mueve libremente respecto al header */
+    bottom: -30px;
+    /* La "empujamos" hacia abajo 40px fuera del header */
+    left: 50%;
+    /* La centramos horizontalmente */
+    transform: translateX(-50%);
+    /* Ajuste fino para que el centro sea exacto */
+}
+
+.profile-img-container img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    /* Foto circular*/
+    border: 5px solid #4f3b99;
+    background-color: 7b2cbf;
+}
+
+.card-body {
+    padding: 50px 30px 20px 30px;
+    /* Mucho padding arriba para no chocar con la foto */
+}
+
+/* El nombre del desarrollador */
+.card-body h1 {
+    font-size: 1.5rem;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+/* La ubicación (Ciudad, País) */
+.card-body .location {
+    font-size: 0.85rem;
+    color: #c03f3f;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* La biografía */
+.card-body .bio {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    /* Espaciado entre líneas para que sea fácil de leer */
+    margin-bottom: 25px;
+}
+
+.btn-follow {
+    background-color: transparent;
+    border-radius: 25px;
+    border: 2px solid #3498db;
+    color: #3498db;
+    padding: 10px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.btn-follow:hover {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+/* El contenedor del pie de página */
+.card-footer {
+    display: flex;
+    /* Alinea los hijos en fila */
+    justify-content: space-around;
+    /* Deja el mismo espacio entre cada bloque */
+    padding: 20px 0;
+    background-color: #fafafa;
+    /* Un gris muy sutil para diferenciarlo del cuerpo */
+    border-top: 1px solid #eeeeee;
+    /* Línea divisoria fina */
+}
+
+/* Cada bloque individual (Posts, Followers, Following) */
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    /* Pone el número arriba y el texto abajo */
+    align-items: center;
+    /* Centra ambos elementos */
+}
+
+/* El número de la estadística */
+.stat-item strong {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+/* La etiqueta (el texto en gris) */
+.stat-item span {
+    font-size: 0.75rem;
+    color: #aaa;
+    text-transform: uppercase;
+    /* Lo pone en mayúsculas automáticamente */
+    letter-spacing: 0.5px;
+    /* Un poco de espacio entre letras para estilo */
+}
+
+/* Icono de ubicación */
+
+
+.location::before {
+    content: "🌍";
+    margin-right: 5px;
+}
+
+
+/* 6. ICONOS DEL FOOTER (INYECCIÓN POR CSS) */
+.icon {
+    font-style: normal;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.icon-posts::before {
+    content: "📄";
+}
+
+.icon-followers::before {
+    content: "👥";
+}
+
+.icon-following::before {
+    content: "👤";
+}
